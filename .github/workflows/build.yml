@@ -1,0 +1,28 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project VRHumanity.xcodeproj -scheme VRHumanity \
+            -sdk iphoneos -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Make IPA
+        run: |
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/VRHumanity.app Payload/
+          zip -r VRHumanity.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VRHumanity-ipa
+          path: VRHumanity.ipa
