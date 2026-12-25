@@ -1,0 +1,19 @@
+name: VRHumanity
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  VRHumanity:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.vrhumanity
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_NSMotionUsageDescription: Head tracking
+        INFOPLIST_KEY_GCSupportedGameControllers: ExtendedGamepad
+        CODE_SIGNING_ALLOWED: NO
